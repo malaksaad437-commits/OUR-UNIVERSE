@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080607">
+  <title>Our Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="sky" id="sky" aria-hidden="true"></div>
+
+  <main>
+    <section class="entrance screen" id="entrance">
+      <p class="eyebrow">A LITTLE UNIVERSE THAT EXISTS ONLY FOR US</p>
+      <h1 class="main-title">Our Universe</h1>
+      <div class="gift-scene">
+        <div class="gift-glow"></div>
+        <div class="gift-box" id="giftBox" aria-label="Gift box">
+          <div class="box-lid"><span class="ribbon vertical"></span><span class="ribbon horizontal"></span><span class="bow">♡</span></div>
+          <div class="box-body"><span class="ribbon vertical"></span></div>
+        </div>
+      </div>
+      <p class="secret-label">A little secret...</p>
+      <form id="unlockForm" class="unlock-form">
+        <label class="date-label" for="dateCode">ENTER THE DATE</label>
+        <div class="date-wrap">
+          <input id="dateCode" type="text" inputmode="numeric" maxlength="5" placeholder="00/00" autocomplete="off" aria-label="Date in day month format">
+          <button type="submit" class="open-button">OPEN THE GIFT <span>♡</span></button>
+        </div>
+        <p class="hint">Hint: The first time U told me I love you.</p>
+        <p class="error" id="error" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="reveal screen hidden" id="reveal">
+      <div class="open-light"></div>
+      <p class="love-line">Love U, my big boi <span>♡</span></p>
+      <p class="scroll-note">scroll a little, my love</p>
+      <div class="scroll-arrow">↓</div>
+    </section>
+
+    <section class="memories section hidden" id="memories">
+      <p class="section-kicker">A FEW PIECES OF US</p>
+      <h2 class="section-title">Our Memories</h2>
+      <p class="section-subtitle">Five little moments I want to keep forever.</p>
+      <div class="polaroid-stage" id="polaroidStage">
+        <button class="polaroid p1" data-photo="photo1.jpg" aria-label="Open memory one"><img src="photo1.jpg" alt="Our memory one"><span class="polaroid-bottom"></span></button>
+        <button class="polaroid p2" data-photo="photo2.jpg" aria-label="Open memory two"><img src="photo2.jpg" alt="Our memory two"><span class="polaroid-bottom"></span></button>
+        <button class="polaroid p3" data-photo="photo3.jpg" aria-label="Open memory three"><img src="photo3.jpg" alt="Our memory three"><span class="polaroid-bottom"></span></button>
+        <button class="polaroid p4" data-photo="photo4.jpg" aria-label="Open memory four"><img src="photo4.jpg" alt="Our memory four"><span class="polaroid-bottom"></span></button>
+        <button class="polaroid p5" data-photo="photo5.jpg" aria-label="Open memory five"><img src="photo5.jpg" alt="Our memory five"><span class="polaroid-bottom"></span></button>
+      </div>
+      <p class="tap-note">tap a photo to see it closer</p>
+      <p class="memories-caption hidden" id="memoriesCaption">As long as we’re together, we’ll make even more memories.</p>
+    </section>
+
+    <section class="letter-section section hidden" id="letterSection">
+      <p class="section-kicker">A LETTER FROM ME TO YOU</p>
+      <h2 class="section-title">A little something...</h2>
+      <button class="envelope" id="openLetter" aria-label="Open the letter">
+        <span class="envelope-back"></span><span class="letter-paper"></span>
+        <span class="envelope-flap"></span><span class="wax-seal">♡</span>
+      </button>
+      <p class="tap-note" id="letterPrompt">there's something inside for you</p>
+      <article class="letter hidden" id="letter">
+        <div class="letter-inner">
+          <p class="letter-text" id="letterText"></p>
+          <p class="signature">your girl</p>
+        </div>
+      </article>
+    </section>
+
+    <footer class="ending hidden" id="ending">
+      <div class="ending-stars">♡　✦　♡</div>
+      <p>Another year, another thousand memories to make with u.</p>
+      <span>♡</span>
+    </footer>
+  </main>
+
+  <div class="photo-modal hidden" id="photoModal" role="dialog" aria-modal="true" aria-label="Photo preview">
+    <button class="modal-close" id="closeModal" aria-label="Close photo">×</button>
+    <img id="modalImage" src="" alt="A memory together">
+  </div>
+
+  <audio id="music" src="audio.mp3" preload="auto" loop></audio>
+  <script>
+const sky = document.getElementById("sky");
+for(let i=0;i<85;i++){
+  const s=document.createElement("i"); s.className="star";
+  s.style.left=Math.random()*100+"%"; s.style.top=Math.random()*100+"%";
+  s.style.animationDelay=(Math.random()*4)+"s"; s.style.animationDuration=(2+Math.random()*4)+"s";
+  sky.appendChild(s);
+}
+for(let i=0;i<17;i++){
+  const h=document.createElement("i"); h.className="heart"; h.textContent="♡";
+  h.style.left=Math.random()*100+"%"; h.style.top=Math.random()*100+"%";
+  h.style.animationDelay=(Math.random()*8)+"s"; h.style.fontSize=(12+Math.random()*13)+"px";
+  sky.appendChild(h);
+}
+const form=document.getElementById("unlockForm");
+const dateInput=document.getElementById("dateCode");
+const error=document.getElementById("error");
+const gift=document.getElementById("giftBox");
+const music=document.getElementById("music");
+const entrance=document.getElementById("entrance");
+const reveal=document.getElementById("reveal");
+const memories=document.getElementById("memories");
+const letterSection=document.getElementById("letterSection");
+const ending=document.getElementById("ending");
+const memoriesCaption=document.getElementById("memoriesCaption");
+dateInput.addEventListener("input",()=>{
+  let digits=dateInput.value.replace(/\D/g,"").slice(0,4);
+  dateInput.value=digits.length>2?digits.slice(0,2)+"/"+digits.slice(2):digits;
+});
+form.addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(dateInput.value.replace(/\D/g,"")!=="0810"){
+    error.textContent="Not quite... try to remember our little date ♡";
+    dateInput.classList.add("shake"); setTimeout(()=>dateInput.classList.remove("shake"),400); return;
+  }
+  error.textContent="";
+  gift.classList.add("opened");
+  try{await music.play();}catch(err){console.log("Audio playback needs a browser tap:",err);}
+  setTimeout(()=>{
+    entrance.classList.add("hidden");
+    reveal.classList.remove("hidden");
+    setTimeout(()=>{memories.classList.remove("hidden"); startPolaroids();},900);
+  },1400);
+});
+function startPolaroids(){
+  const cards=[...document.querySelectorAll(".polaroid")];
+  cards.forEach((card,i)=>setTimeout(()=>card.classList.add("show"),900+i*1150));
+  setTimeout(()=>{memoriesCaption.classList.remove("hidden");},900+cards.length*1150+250);
+  setTimeout(()=>{letterSection.classList.remove("hidden"); ending.classList.remove("hidden");},900+cards.length*1150+1400);
+}
+const modal=document.getElementById("photoModal");
+const modalImage=document.getElementById("modalImage");
+document.querySelectorAll(".polaroid").forEach(card=>card.addEventListener("click",()=>{
+  modalImage.src=card.dataset.photo; modal.classList.remove("hidden");
+}));
+function closeModal(){modal.classList.add("hidden");modalImage.src="";}
+document.getElementById("closeModal").addEventListener("click",closeModal);
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+
+const letterText = "مبسوطة إن السنة دي خلصت وإحنا سوا. هو مكنش وقت كتير وإحنا سوا بس عملنا حاجات كتير بحبها و بحب إنك موجود فيها طول منتا موجود انا مبسوطه و متطمنه و حابه الوقت الي انت معايا فيه و بحب صوتك الي دايما مطمني و حتى وانت ساكت بحب ابص عليك بس اتفرج علي ملامحك و بحب بصاتك ليا عيونك بتبقا بتلمع وانت بتبصلي انت حبيب عيوني يسوفي و عاوزاك معايا دايما بحبك اوي";
+const openLetter=document.getElementById("openLetter");
+const letter=document.getElementById("letter");
+const letterPrompt=document.getElementById("letterPrompt");
+const letterTarget=document.getElementById("letterText");
+let typed=false;
+openLetter.addEventListener("click",()=>{
+  if(typed)return;
+  typed=true; openLetter.classList.add("open"); letterPrompt.classList.add("hidden");
+  setTimeout(()=>{
+    letter.classList.remove("hidden");
+    let i=0;
+    const timer=setInterval(()=>{
+      letterTarget.textContent+=letterText.charAt(i++);
+      if(i>=letterText.length)clearInterval(timer);
+    },55);
+  },650);
+});
+
+  </script>
+</body>
+</html>
