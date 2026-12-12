@@ -49,11 +49,11 @@
       <h2 class="section-title">Our Memories</h2>
       <p class="section-subtitle">Five little moments I want to keep forever.</p>
       <div class="polaroid-stage" id="polaroidStage">
-        <button class="polaroid p1" data-photo="photo1.jpg" aria-label="Open memory one"><img src="photo1.jpg" alt="Our memory one"><span class="polaroid-bottom"></span></button>
-        <button class="polaroid p2" data-photo="photo2.jpg" aria-label="Open memory two"><img src="photo2.jpg" alt="Our memory two"><span class="polaroid-bottom"></span></button>
-        <button class="polaroid p3" data-photo="photo3.jpg" aria-label="Open memory three"><img src="photo3.jpg" alt="Our memory three"><span class="polaroid-bottom"></span></button>
-        <button class="polaroid p4" data-photo="photo4.jpg" aria-label="Open memory four"><img src="photo4.jpg" alt="Our memory four"><span class="polaroid-bottom"></span></button>
-        <button class="polaroid p5" data-photo="photo5.jpg" aria-label="Open memory five"><img src="photo5.jpg" alt="Our memory five"><span class="polaroid-bottom"></span></button>
+        <button class="polaroid p1" data-photo="IMG-20260721-WA0015.jpg" aria-label="Open memory one"><img src="IMG-20260721-WA0015.jpg" alt="Our memory one"><span class="polaroid-bottom"></span></button>
+        <button class="polaroid p2" data-photo="IMG-20261001-WA0044.jpg" aria-label="Open memory two"><img src="IMG-20261001-WA0044.jpg" alt="Our memory two"><span class="polaroid-bottom"></span></button>
+        <button class="polaroid p3" data-photo="IMG-20261008-WA0071.jpg" aria-label="Open memory three"><img src="IMG-20261008-WA0071.jpg" alt="Our memory three"><span class="polaroid-bottom"></span></button>
+        <button class="polaroid p4" data-photo="IMG-20261031-WA0043.jpg" aria-label="Open memory four"><img src="IMG-20261031-WA0043.jpg" alt="Our memory four"><span class="polaroid-bottom"></span></button>
+        <button class="polaroid p5" data-photo="IMG-20261107-WA0030.jpg" aria-label="Open memory five"><img src="IMG-20261107-WA0030.jpg" alt="Our memory five"><span class="polaroid-bottom"></span></button>
       </div>
       <p class="tap-note">tap a photo to see it closer</p>
       <p class="memories-caption hidden" id="memoriesCaption">As long as we’re together, we’ll make even more memories.</p>
@@ -87,7 +87,7 @@
     <img id="modalImage" src="" alt="A memory together">
   </div>
 
-  <audio id="music" src="audio.mp3" preload="auto" loop></audio>
+  <audio id="music" src="ف%20عيونك.mp3" preload="auto" loop></audio>
   <script>
 const sky = document.getElementById("sky");
 for(let i=0;i<85;i++){
@@ -136,7 +136,7 @@ function startPolaroids(){
   const cards=[...document.querySelectorAll(".polaroid")];
   cards.forEach((card,i)=>setTimeout(()=>card.classList.add("show"),900+i*1150));
   setTimeout(()=>{memoriesCaption.classList.remove("hidden");},900+cards.length*1150+250);
-  setTimeout(()=>{letterSection.classList.remove("hidden"); ending.classList.remove("hidden");},900+cards.length*1150+1400);
+  setTimeout(()=>{letterSection.classList.remove("hidden");},900+cards.length*1150+1400);
 }
 const modal=document.getElementById("photoModal");
 const modalImage=document.getElementById("modalImage");
@@ -162,7 +162,7 @@ openLetter.addEventListener("click",()=>{
     let i=0;
     const timer=setInterval(()=>{
       letterTarget.textContent+=letterText.charAt(i++);
-      if(i>=letterText.length)clearInterval(timer);
+      if(i>=letterText.length){clearInterval(timer); ending.classList.remove("hidden");}
     },55);
   },650);
 });
